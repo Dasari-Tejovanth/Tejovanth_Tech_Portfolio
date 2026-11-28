@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tejovanth Tech  | Software Developer Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23202033'/%3E%3Ctext x='50' y='66' font-family='Arial' font-size='48' font-weight='bold' text-anchor='middle' fill='%23ffd633'%3ETT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #ffd633;
+  --yellow-light: #fff3b0;
+  --orange: #ff8a3d;
+  --pink: #ff6b8a;
+  --purple: #7657e8;
+  --dark: #202033;
+  --muted: #626276;
+  --white: #fff;
+  --card: rgba(255,255,255,.92);
+  --shadow: 0 16px 40px rgba(48, 39, 15, .12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--dark);
+  background: linear-gradient(135deg, #fff8d8 0%, #fff0b2 48%, #ffe0bd 100%);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+a { color: inherit; }
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255, 250, 225, .9);
+  backdrop-filter: blur(14px);
+  border-bottom: 2px solid rgba(255, 181, 45, .35);
+}
+.nav {
+  max-width: 1150px; margin: auto; padding: 14px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 18px; flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.55rem; font-weight: 800; text-decoration: none;
+  color: var(--dark); letter-spacing: -1px;
+}
+.brand span { color: var(--orange); }
+.nav ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.nav a.menu-link {
+  display: block; text-decoration: none; font-weight: 600;
+  padding: 8px 15px; border-radius: 30px; transition: .2s;
+}
+.nav a.menu-link:hover, .nav a.menu-link.active {
+  background: var(--dark); color: white;
+}
+main { max-width: 1150px; margin: auto; padding: 62px 24px 90px; }
+.page { display: none; min-height: 58vh; animation: appear .35s ease; }
+.page.active { display: block; }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.hero {
+  position: relative; overflow: hidden; padding: clamp(35px, 7vw, 82px);
+  border-radius: 32px; background: var(--yellow);
+  box-shadow: var(--shadow);
+}
+.hero::after {
+  content: ""; position: absolute; width: 260px; height: 260px;
+  border-radius: 50%; background: rgba(255,255,255,.28);
+  right: -65px; top: -75px;
+}
+.eyebrow {
+  display: inline-block; padding: 7px 16px; border-radius: 30px;
+  background: white; color: var(--purple); font-weight: 700;
+  font-size: .85rem; margin-bottom: 20px;
+}
+.hero h1 {
+  position: relative; z-index: 1; max-width: 850px;
+  font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1.08;
+  letter-spacing: -3px; font-weight: 800; margin-bottom: 20px;
+}
+.hero h1 span { color: var(--purple); }
+.lead { max-width: 720px; color: var(--muted); font-size: 1.12rem; margin: 12px 0 30px; }
+.hero .lead { position: relative; z-index: 1; color: #484329; font-size: 1.18rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 25px; position: relative; z-index: 1; }
+.btn {
+  display: inline-block; border: 2px solid var(--dark); border-radius: 13px;
+  padding: 11px 22px; text-decoration: none; font-weight: 700;
+  background: var(--dark); color: white; cursor: pointer; font: inherit;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(32,32,51,.18); background: var(--purple); border-color: var(--purple); }
+.btn.light { background: white; color: var(--dark); border-color: white; }
+.btn.light:hover { background: var(--pink); color: white; border-color: var(--pink); }
+.section-heading { font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 800; letter-spacing: -1.5px; }
+.section-heading span { color: var(--purple); }
+.section-lead { color: var(--muted); margin: 8px 0 32px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 22px; }
+.panel {
+  background: var(--card); border: 1px solid rgba(255,255,255,.8);
+  border-radius: 22px; padding: 27px; box-shadow: var(--shadow);
+  transition: transform .2s, box-shadow .2s;
+}
+.panel:hover { transform: translateY(-5px); box-shadow: 0 20px 45px rgba(48,39,15,.16); }
+.signposts { margin-top: 35px; }
+.signposts a { text-decoration: none; }
+.signposts h2 { margin-bottom: 7px; }
+.signposts p { color: var(--muted); }
+.icon {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 15px; background: var(--yellow-light); font-size: 1.45rem;
+  margin-bottom: 16px;
+}
+.page-title { font-size: clamp(2.5rem, 6vw, 4.3rem); font-weight: 800; letter-spacing: -2px; }
+.two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 25px; align-items: start; }
+h2 { font-size: 1.45rem; margin-bottom: 12px; }
+p { margin-bottom: 14px; }
+.facts, .contact-list { list-style: none; }
+.facts li, .contact-list li { padding: 12px 0; border-bottom: 1px solid #eee3c2; overflow-wrap: anywhere; }
+.facts li:last-child, .contact-list li:last-child { border-bottom: 0; }
+.facts strong, .contact-list strong { display: block; color: var(--purple); }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; list-style: none; margin-top: 18px; }
+.chips li {
+  padding: 6px 14px; border-radius: 30px; background: var(--yellow-light);
+  color: #594400; font-size: .9rem; font-weight: 600;
+}
+.skill-group:nth-child(3n+2) .chips li { background: #ffe0e8; color: #8e3150; }
+.skill-group:nth-child(3n) .chips li { background: #e8e1ff; color: #49349b; }
+.project { display: flex; flex-direction: column; align-items: flex-start; }
+.project .actions { margin-top: auto; padding-top: 15px; }
+form { display: grid; gap: 16px; }
+label { display: grid; gap: 7px; font-weight: 600; }
+input, textarea {
+  width: 100%; border: 2px solid #eee3c2; border-radius: 12px;
+  padding: 12px 14px; background: white; color: var(--dark);
+  font: inherit; outline: none;
+}
+input:focus, textarea:focus { border-color: var(--purple); }
+textarea { min-height: 145px; resize: vertical; }
+.site-footer {
+  text-align: center; padding: 25px; background: var(--dark);
+  color: white; margin-top: 30px;
+}
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .nav { justify-content: center; }
+  .two-col { grid-template-columns: 1fr; }
+  main { padding-top: 38px; }
+  .hero { border-radius: 22px; }
+  .hero h1 { letter-spacing: -1.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home" data-page="home" aria-label="Tejovanth Tech home">
+      <span class="brand-mark" aria-hidden="true">TT</span>
+      
+      <span class="brand-name"><strong>Tejovanth <span>Tech </span></strong><small>Innovate · Create · Build</small></span>
+    </a>
+    <ul>
+      <li><a class="menu-link active" href="#home" data-page="home">Home</a></li>
+      <li><a class="menu-link" href="#about" data-page="about">About</a></li>
+      <li><a class="menu-link" href="#skills" data-page="skills">Skills</a></li>
+      <li><a class="menu-link" href="#projects" data-page="projects">Projects</a></li>
+      <li><a class="menu-link" href="#contact" data-page="contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="page active" id="home">
+    <div class="hero">
+      <span class="eyebrow">WELCOME TO MY PORTFOLIO</span>
+      <h1>Hi, I'm <span>Tejovanth.</span></h1>
+      <p class="lead">I'm a fresh B.Tech graduate who builds software and machine learning projects in Python, Java and C++.</p>
+      <div class="actions">
+        <a class="btn" href="#projects" data-page="projects">Explore My Projects</a>
+        <a class="btn light" href="#contact" data-page="contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="grid signposts">
+      <a class="panel" href="#about" data-page="about"><div class="icon">👨‍💻</div><h2>About Me</h2><p>My background, education and what I'm looking for.</p></a>
+      <a class="panel" href="#skills" data-page="skills"><div class="icon">⚡</div><h2>My Skills</h2><p>Languages, tools and concepts I work with.</p></a>
+      <a class="panel" href="#projects" data-page="projects"><div class="icon">🚀</div><h2>Projects</h2><p>Things I've built and how they work.</p></a>
+      <a class="panel" href="#contact" data-page="contact"><div class="icon">✉️</div><h2>Contact</h2><p>Email me or find me on LinkedIn and GitHub.</p></a>
+    </div>
+  </section>
+
+  <section class="page" id="about" hidden>
+    <h1 class="page-title">About <span>Me</span></h1>
+    <p class="lead">A software developer fresher who likes turning data and ideas into working programs.</p>
+    <div class="two-col">
+      <section class="panel">
+        <h2>My Background</h2>
+        <p>I completed my B.Tech in Computer Science and Engineering and have worked on applied machine learning projects, including predictive maintenance and sign language recognition.</p>
+        <p>I also interned at Websoft Technologies, where I worked on real project code and learned how teams build and ship software.</p>
+        <h2>What I'm Looking For</h2>
+        <p>A software developer role where I can learn from experienced engineers and contribute to products from my first week.</p>
+      </section>
+      <aside class="panel">
+        <h2>Quick Information</h2>
+        <ul class="facts">
+          <li><strong>Education</strong>B.Tech CSE, 2020 to 2025</li>
+          <li><strong>Location</strong>India</li>
+          <li><strong>Languages</strong>English, Telugu, Hindi</li>
+          <li><strong>Focus</strong>Software engineering and ML</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="page" id="skills" hidden>
+    <h1 class="page-title">My <span>Skills</span></h1>
+    <p class="lead">The languages, tools and concepts I use most.</p>
+    <div class="grid">
+      <section class="panel skill-group"><div class="icon">💻</div><h2>Programming</h2><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>C++</li><li>JavaScript</li></ul></section>
+      <section class="panel skill-group"><div class="icon">🧠</div><h2>Machine Learning</h2><ul class="chips"><li>LSTM</li><li>CNN</li><li>LightGBM</li><li>Pandas</li><li>NumPy</li></ul></section>
+      <section class="panel skill-group"><div class="icon">🌐</div><h2>Web</h2><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></section>
+      <section class="panel skill-group"><div class="icon">🗄️</div><h2>Databases</h2><ul class="chips"><li>SQL</li><li>MySQL</li><li>DBMS</li></ul></section>
+      <section class="panel skill-group"><div class="icon">📚</div><h2>Computer Science</h2><ul class="chips"><li>Data structures and algorithms</li><li>OOP</li><li>Operating systems</li><li>SDLC</li></ul></section>
+      <section class="panel skill-group"><div class="icon">🛠️</div><h2>Tools</h2><ul class="chips"><li>VS Code</li><li>Git</li><li>GitHub</li></ul></section>
+    </div>
+  </section>
+
+  <section class="page" id="projects" hidden>
+    <h1 class="page-title">My <span>Projects</span></h1>
+    <p class="lead">A selection of projects I have worked on.</p>
+    <div class="grid">
+      <article class="panel project">
+        <div class="icon">⚙️</div><h2>Predictive Maintenance</h2>
+        <p>Predicts machine failures from sensor data so repairs can be scheduled before a breakdown.</p>
+        <ul class="chips"><li>Python</li><li>LightGBM</li></ul>
+        <div class="actions"><a class="btn" href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener">View on GitHub</a></div>
+      </article>
+      <article class="panel project">
+        <div class="icon">🤟</div><h2>Sign Language Recognition</h2>
+        <p>Recognizes hand signs from video and converts them to text using CNN and LSTM models.</p>
+        <ul class="chips"><li>Python</li><li>CNN</li><li>LSTM</li></ul>
+        <div class="actions"><a class="btn" href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener">View on GitHub</a></div>
+      </article>
+      <article class="panel project">
+        <div class="icon">🎨</div><h2>Portfolio Website</h2>
+        <p>A colorful portfolio website created using HTML, CSS and JavaScript.</p>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="page" id="contact" hidden>
+    <h1 class="page-title">Get In <span>Touch</span></h1>
+    <p class="lead">Have an opportunity or a question? Send me a message.</p>
+    <div class="two-col">
+      <form class="panel" action="mailto:tejovanth990@gmail.com" method="post" enctype="text/plain">
+        <label>Your Name<input type="text" name="name" required autocomplete="name" placeholder="Enter your name"></label>
+        <label>Your Email<input type="email" name="email" required autocomplete="email" placeholder="Enter your email"></label>
+        <label>Your Message<textarea name="message" required placeholder="Write your message here..."></textarea></label>
+        <button class="btn" type="submit">Send Message ✉️</button>
+      </form>
+      <aside class="panel">
+        <h2>Contact Details</h2>
+        <ul class="contact-list">
+          <li><strong>Email</strong><a href="mailto:tejovanth990@gmail.com">tejovanth990@gmail.com</a></li>
+          <li><strong>LinkedIn</strong><a href="https://linkedin.com/in/tejovanthdasari" target="_blank" rel="noopener">linkedin.com/in/tejovanthdasari</a></li>
+          <li><strong>GitHub</strong><a href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener">github.com/Dasari-Tejovanth</a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">&copy; 2026 Tejovanth. All Rights Reserved.</footer>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const pageLinks = document.querySelectorAll("[data-page]");
+
+function showPage(name) {
+  const pageName = document.getElementById(name) ? name : "home";
+  pages.forEach(page => {
+    const active = page.id === pageName;
+    page.classList.toggle("active", active);
+    page.hidden = !active;
+  });
+  document.querySelectorAll(".menu-link").forEach(link => {
+    const active = link.dataset.page === pageName;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  const title = pageName.charAt(0).toUpperCase() + pageName.slice(1);
+  document.title = title + " | Tejovanth Tech";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+pageLinks.forEach(link => {
+  link.addEventListener("click", event => {
+    const name = link.dataset.page;
+    if (!name) return;
+    event.preventDefault();
+    if (location.hash !== "#" + name) history.pushState({ page: name }, "", "#" + name);
+    showPage(name);
+  });
+});
+window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home"));
+showPage(location.hash.slice(1) || "home");
+</script>
+</body>
+</html>
