@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tejovanth Tech  | Software Developer Portfolio</title>
+<title>Tejovanth Tech | Software Developer Portfolio</title>
+<meta name="description" content="Tejovanth's software developer portfolio featuring programming, machine learning and web development projects.">
+<meta name="author" content="Tejovanth">
+<meta name="theme-color" content="#ffd633">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23202033'/%3E%3Ctext x='50' y='66' font-family='Arial' font-size='48' font-weight='bold' text-anchor='middle' fill='%23ffd633'%3ETT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +27,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: "Poppins", sans-serif;
   color: var(--dark);
   background: linear-gradient(135deg, #fff8d8 0%, #fff0b2 48%, #ffe0bd 100%);
@@ -55,8 +61,9 @@ a { color: inherit; }
 .nav a.menu-link:hover, .nav a.menu-link.active {
   background: var(--dark); color: white;
 }
-main { max-width: 1150px; margin: auto; padding: 62px 24px 90px; }
-.page { display: none; min-height: 58vh; animation: appear .35s ease; }
+main { width: 100%; max-width: 1150px; margin: 0 auto; padding: 62px 24px 90px; flex: 1; }
+.page { min-height: 58vh; animation: appear .35s ease; }
+.page[hidden] { display: none !important; }
 .page.active { display: block; }
 @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .hero {
@@ -129,13 +136,17 @@ p { margin-bottom: 14px; }
 .project { display: flex; flex-direction: column; align-items: flex-start; }
 .project .actions { margin-top: auto; padding-top: 15px; }
 form { display: grid; gap: 16px; }
+.form-note { color: var(--muted); font-size: .88rem; }
 label { display: grid; gap: 7px; font-weight: 600; }
 input, textarea {
   width: 100%; border: 2px solid #eee3c2; border-radius: 12px;
   padding: 12px 14px; background: white; color: var(--dark);
   font: inherit; outline: none;
 }
-input:focus, textarea:focus { border-color: var(--purple); }
+input:focus, textarea:focus {
+  border-color: var(--purple);
+  outline: 2px solid rgba(118, 87, 232, .15);
+}
 textarea { min-height: 145px; resize: vertical; }
 .site-footer {
   text-align: center; padding: 25px; background: var(--dark);
@@ -173,10 +184,10 @@ textarea { min-height: 145px; resize: vertical; }
 </header>
 
 <main>
-  <section class="page active" id="home">
+  <section class="page active" id="home" aria-labelledby="home-title">
     <div class="hero">
       <span class="eyebrow">WELCOME TO MY PORTFOLIO</span>
-      <h1>Hi, I'm <span>Tejovanth.</span></h1>
+      <h1 id="home-title">Hi, I'm <span>Tejovanth.</span></h1>
       <p class="lead">I'm a fresh B.Tech graduate who builds software and machine learning projects in Python, Java and C++.</p>
       <div class="actions">
         <a class="btn" href="#projects" data-page="projects">Explore My Projects</a>
@@ -191,8 +202,8 @@ textarea { min-height: 145px; resize: vertical; }
     </div>
   </section>
 
-  <section class="page" id="about" hidden>
-    <h1 class="page-title">About <span>Me</span></h1>
+  <section class="page" id="about" aria-labelledby="about-title" hidden>
+    <h1 class="page-title" id="about-title">About <span>Me</span></h1>
     <p class="lead">A software developer fresher who likes turning data and ideas into working programs.</p>
     <div class="two-col">
       <section class="panel">
@@ -214,8 +225,8 @@ textarea { min-height: 145px; resize: vertical; }
     </div>
   </section>
 
-  <section class="page" id="skills" hidden>
-    <h1 class="page-title">My <span>Skills</span></h1>
+  <section class="page" id="skills" aria-labelledby="skills-title" hidden>
+    <h1 class="page-title" id="skills-title">My <span>Skills</span></h1>
     <p class="lead">The languages, tools and concepts I use most.</p>
     <div class="grid">
       <section class="panel skill-group"><div class="icon">💻</div><h2>Programming</h2><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>C++</li><li>JavaScript</li></ul></section>
@@ -227,21 +238,21 @@ textarea { min-height: 145px; resize: vertical; }
     </div>
   </section>
 
-  <section class="page" id="projects" hidden>
-    <h1 class="page-title">My <span>Projects</span></h1>
+  <section class="page" id="projects" aria-labelledby="projects-title" hidden>
+    <h1 class="page-title" id="projects-title">My <span>Projects</span></h1>
     <p class="lead">A selection of projects I have worked on.</p>
     <div class="grid">
       <article class="panel project">
         <div class="icon">⚙️</div><h2>Predictive Maintenance</h2>
         <p>Predicts machine failures from sensor data so repairs can be scheduled before a breakdown.</p>
         <ul class="chips"><li>Python</li><li>LightGBM</li></ul>
-        <div class="actions"><a class="btn" href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener">View on GitHub</a></div>
+        <div class="actions"><a class="btn" href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
       </article>
       <article class="panel project">
         <div class="icon">🤟</div><h2>Sign Language Recognition</h2>
         <p>Recognizes hand signs from video and converts them to text using CNN and LSTM models.</p>
         <ul class="chips"><li>Python</li><li>CNN</li><li>LSTM</li></ul>
-        <div class="actions"><a class="btn" href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener">View on GitHub</a></div>
+        <div class="actions"><a class="btn" href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener noreferrer">View on GitHub</a></div>
       </article>
       <article class="panel project">
         <div class="icon">🎨</div><h2>Portfolio Website</h2>
@@ -251,63 +262,118 @@ textarea { min-height: 145px; resize: vertical; }
     </div>
   </section>
 
-  <section class="page" id="contact" hidden>
-    <h1 class="page-title">Get In <span>Touch</span></h1>
+  <section class="page" id="contact" aria-labelledby="contact-title" hidden>
+    <h1 class="page-title" id="contact-title">Get In <span>Touch</span></h1>
     <p class="lead">Have an opportunity or a question? Send me a message.</p>
     <div class="two-col">
-      <form class="panel" action="mailto:tejovanth990@gmail.com" method="post" enctype="text/plain">
-        <label>Your Name<input type="text" name="name" required autocomplete="name" placeholder="Enter your name"></label>
-        <label>Your Email<input type="email" name="email" required autocomplete="email" placeholder="Enter your email"></label>
-        <label>Your Message<textarea name="message" required placeholder="Write your message here..."></textarea></label>
-        <button class="btn" type="submit">Send Message ✉️</button>
+      <form class="panel" id="contact-form">
+        <label for="contact-name">Your Name<input id="contact-name" type="text" name="name" required autocomplete="name" placeholder="Enter your name"></label>
+        <label for="contact-email">Your Email<input id="contact-email" type="email" name="email" required autocomplete="email" placeholder="Enter your email"></label>
+        <label for="contact-message">Your Message<textarea id="contact-message" name="message" required placeholder="Write your message here..."></textarea></label>
+        <button class="btn" type="submit">Open Email App ✉️</button>
+        <p class="form-note">This opens your default email application with your message prepared. It does not send the email automatically.</p>
+        <p id="form-status" class="form-note" role="status" aria-live="polite"></p>
       </form>
       <aside class="panel">
         <h2>Contact Details</h2>
         <ul class="contact-list">
           <li><strong>Email</strong><a href="mailto:tejovanth990@gmail.com">tejovanth990@gmail.com</a></li>
-          <li><strong>LinkedIn</strong><a href="https://linkedin.com/in/tejovanthdasari" target="_blank" rel="noopener">linkedin.com/in/tejovanthdasari</a></li>
-          <li><strong>GitHub</strong><a href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener">github.com/Dasari-Tejovanth</a></li>
+          <li><strong>LinkedIn</strong><a href="https://linkedin.com/in/tejovanthdasari" target="_blank" rel="noopener noreferrer">linkedin.com/in/tejovanthdasari</a></li>
+          <li><strong>GitHub</strong><a href="https://github.com/Dasari-Tejovanth" target="_blank" rel="noopener noreferrer">github.com/Dasari-Tejovanth</a></li>
         </ul>
       </aside>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">&copy; 2026 Tejovanth. All Rights Reserved.</footer>
+<footer class="site-footer">&copy; <span id="current-year">2026</span> Tejovanth. All Rights Reserved.</footer>
 
 <script>
 const pages = document.querySelectorAll(".page");
 const pageLinks = document.querySelectorAll("[data-page]");
+const validPageIds = new Set(Array.from(pages, page => page.id));
 
-function showPage(name) {
-  const pageName = document.getElementById(name) ? name : "home";
+function showPage(name, shouldScroll = true) {
+  const pageName = validPageIds.has(name) ? name : "home";
+
   pages.forEach(page => {
-    const active = page.id === pageName;
-    page.classList.toggle("active", active);
-    page.hidden = !active;
+    const isActive = page.id === pageName;
+    page.hidden = !isActive;
+    page.classList.toggle("active", isActive);
   });
+
   document.querySelectorAll(".menu-link").forEach(link => {
-    const active = link.dataset.page === pageName;
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+    const isActive = link.dataset.page === pageName;
+    link.classList.toggle("active", isActive);
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
+
   const title = pageName.charAt(0).toUpperCase() + pageName.slice(1);
-  document.title = title + " | Tejovanth Tech";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.title = `${title} | Tejovanth Tech`;
+
+  if (shouldScroll) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 pageLinks.forEach(link => {
   link.addEventListener("click", event => {
-    const name = link.dataset.page;
-    if (!name) return;
+    const pageName = link.dataset.page;
+    if (!validPageIds.has(pageName)) return;
+
     event.preventDefault();
-    if (location.hash !== "#" + name) history.pushState({ page: name }, "", "#" + name);
-    showPage(name);
+
+    if (location.hash !== `#${pageName}`) {
+      history.pushState({ page: pageName }, "", `#${pageName}`);
+    }
+
+    showPage(pageName);
   });
 });
-window.addEventListener("popstate", () => showPage(location.hash.slice(1) || "home"));
-showPage(location.hash.slice(1) || "home");
+
+function syncPageWithUrl() {
+  const pageName = location.hash.slice(1) || "home";
+  showPage(pageName, false);
+}
+
+window.addEventListener("popstate", syncPageWithUrl);
+window.addEventListener("hashchange", syncPageWithUrl);
+
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    formStatus.textContent =
+      "Opening your email application. Review the prepared email and send it from there.";
+
+    window.location.href =
+      `mailto:tejovanth990@gmail.com?subject=${subject}&body=${body}`;
+  });
+}
+
+document.getElementById("current-year").textContent =
+  new Date().getFullYear();
+
+syncPageWithUrl();
 </script>
 </body>
 </html>
